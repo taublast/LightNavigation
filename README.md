@@ -2,7 +2,7 @@
 
 A subclassed `NavigationPage` bringing custom animated transitions and page lifecycle events. 
 To use for implementing custom navigation scenarios.
-Android, iOS, MacCatalist, Windows, .net9 .net10.
+Android, iOS, MacCatalyst, Windows, .NET 10 and .NET 11.
 
 ## ✨ Features
 
@@ -13,7 +13,11 @@ Android, iOS, MacCatalist, Windows, .net9 .net10.
 - **Queue-Based Navigation** - Prevents concurrent navigation operations issues
 - **Zero Dependencies** - No third-party libraries required
 
-## What's New 1.10.1.2
+## What's New 1.11.0.0
+* **.NET 11 support**, next to .NET 10.
+* On .NET 11, Android apps need minimum Android 7.0 (API 24), as MAUI 11 requires.
+
+Previously, 1.10.1.2:
 * **Navigation always completes**, also when a transition animation is cancelled (Android) or the system skips it (iOS).
 * **Going back works** even when the app has already disconnected a page's handler.
 
