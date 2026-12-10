@@ -1195,7 +1195,9 @@ namespace LightNavigation.Platform
                         newAware?.OnTopmost();
                         oldAware?.OnCovered();
 
-                        tcs.SetResult(true);
+                        // Like iOS: finish only when the native animation ends, so the next
+                        // navigation never starts while UIKit is still transitioning
+                        CompleteAfterTransition(animate ? viewController : null, tcs);
                     }
                     else if (animate && transition != AnimationType.None)
                     {
@@ -1314,6 +1316,20 @@ namespace LightNavigation.Platform
             return tcs.Task;
         }
 
+        /// <summary>
+        /// Completes the task when the native transition of <paramref name="viewController"/> ends,
+        /// or at once when there is no running transition.
+        /// </summary>
+        private static void CompleteAfterTransition(UIViewController? viewController, TaskCompletionSource<bool> tcs)
+        {
+            var coordinator = viewController?.GetTransitionCoordinator();
+            // false = the coordinator will not call the completion: finish now
+            if (coordinator == null || !coordinator.AnimateAlongsideTransition((ctx) => { }, (ctx) => tcs.TrySetResult(true)))
+            {
+                tcs.TrySetResult(true);
+            }
+        }
+
         private Task PopPageAsync(bool animate, AnimationType transition)
         {
             var tcs = new TaskCompletionSource<bool>();
@@ -1372,7 +1388,7 @@ namespace LightNavigation.Platform
                     oldAware?.OnRemoved();
                     newAware?.OnTopmost();
 
-                    tcs.SetResult(true);
+                    CompleteAfterTransition(animate ? _navigationController.TopViewController : null, tcs);
                 }
                 else if (animate && transition != AnimationType.None)
                 {
