@@ -16,6 +16,9 @@ Android, iOS, MacCatalyst, Windows, .NET 10 and .NET 11.
 ## What's New 1.11.0.0
 * **.NET 11 support**, next to .NET 10.
 * On .NET 11, Android apps need minimum Android 7.0 (API 24), as MAUI 11 requires.
+* **Mac Catalyst runs the same navigation as iOS**: pages appear below the navigation bar from their first frame, with every transition.
+* **Back button and edge swipe keep the MAUI navigation stack in step** on iOS and Mac Catalyst.
+* **Fast navigation stays smooth**: each push and pop finishes its animation before the next one starts.
 
 Previously, 1.10.1.2:
 * **Navigation always completes**, also when a transition animation is cancelled (Android) or the system skips it (iOS).
