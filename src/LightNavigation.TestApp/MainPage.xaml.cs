@@ -27,6 +27,14 @@ public partial class MainPage : ContentPage
         UpdateStackInfo();
     }
 
+    protected override void OnNavigatedTo(NavigatedToEventArgs args)
+    {
+        base.OnNavigatedTo(args);
+        // On iOS/Mac Catalyst MAUI raises Appearing on PopToRoot before the stack is unwound;
+        // NavigatedTo comes after it, so the stack info is current here on every platform
+        UpdateStackInfo();
+    }
+
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
