@@ -64,7 +64,7 @@
                         <Label
                             x:Name="CreatedTimeLabel"
                             FontAttributes="Bold"
-                            FontSize="12"
+                            FontSize="12" TextColor="#333"
                             Text="--:--:--"
                             VerticalOptions="Center" />
                     </HorizontalStackLayout>
@@ -78,7 +78,7 @@
                         <Label
                             x:Name="StackPositionLabel"
                             FontAttributes="Bold"
-                            FontSize="12"
+                            FontSize="12" TextColor="#333"
                             Text="?"
                             VerticalOptions="Center" />
                     </HorizontalStackLayout>
@@ -92,7 +92,7 @@
                         <Label
                             x:Name="StackCountLabel"
                             FontAttributes="Bold"
-                            FontSize="12"
+                            FontSize="12" TextColor="#333"
                             Text="?"
                             VerticalOptions="Center" />
                     </HorizontalStackLayout>

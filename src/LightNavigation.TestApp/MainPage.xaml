@@ -379,7 +379,7 @@
                     <Label
                         x:Name="StackCountLabel"
                         FontAttributes="Bold"
-                        FontSize="14"
+                        FontSize="14" TextColor="#333"
                         Text="Stack Count: 1" />
                     <Label
                         x:Name="CurrentPageLabel"
