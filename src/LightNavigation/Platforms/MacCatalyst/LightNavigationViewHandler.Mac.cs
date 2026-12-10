@@ -1128,8 +1128,9 @@ namespace LightNavigation.Platform
                         return tcs.Task;
                     }
 
-                    viewController = new UIViewController();
-                    viewController.View = pageView;
+                    // Same controller as iOS: it feeds UIKit's safe area (navbar included) to the page,
+                    // so a pushed page is laid out below the navbar from its first frame
+                    viewController = new LightPageViewController { View = pageView, MauiPage = page };
 
                     Debug.WriteLine($"{TAG} 🔵 Created new ViewController wrapper");
                 }
