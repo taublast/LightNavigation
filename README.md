@@ -1,3 +1,5 @@
+![LightNavigation banner](https://raw.githubusercontent.com/taublast/LightNavigation/main/images/banner.png)
+
 # LightNavigation for .NET MAUI
 
 A subclassed `NavigationPage` bringing custom animated transitions and page lifecycle events. 
