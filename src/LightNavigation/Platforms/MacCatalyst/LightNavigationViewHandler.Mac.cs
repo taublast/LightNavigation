@@ -1215,6 +1215,19 @@ namespace LightNavigation.Platform
                             Debug.WriteLine($"{TAG} 🔵 NavBar hidden before animation: {_navigationController.NavigationBarHidden}");
                             _navigationController.SetNavigationBarHidden(false, false);
 
+                            // The page animates outside the navigation stack, where UIKit gives it no navbar
+                            // safe area: lay it out with the insets it will have once pushed, so it does not
+                            // jump when the push completes
+                            var navInsets = _navigationController.View.SafeAreaInsets;
+                            var topInset = navInsets.Top + (NavigationPage.GetHasNavigationBar(page)
+                                ? _navigationController.NavigationBar.Frame.Height
+                                : 0);
+                            Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific.Page.SetSafeAreaInsets(page.On<Microsoft.Maui.Controls.PlatformConfiguration.iOS>(),
+                                new Thickness(navInsets.Left, topInset, navInsets.Right, navInsets.Bottom));
+                            pageView.Frame = containerBounds;
+                            pageView.SetNeedsLayout();
+                            pageView.LayoutIfNeeded();
+
                             // Add both views to the container for animation
                             oldView.Hidden = false;
                             animationContainer.AddSubview(oldView);
