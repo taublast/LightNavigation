@@ -145,7 +145,7 @@ namespace LightNavigation.Platform
         protected override NavigationView CreatePlatformView()
         {
             _navigationController = new UINavigationController();
-            _navigationController.Delegate = new LightNavigationControllerDelegate();
+            _navigationController.Delegate = new LightNavigationControllerDelegate(this);
             _navigationController.NavigationBarHidden = this.VirtualView != null 
                                                         && !Microsoft.Maui.Controls.NavigationPage.GetHasNavigationBar((BindableObject)this.VirtualView);
 
@@ -279,12 +279,44 @@ namespace LightNavigation.Platform
             });
         }
 
+        // Pages UIKit already removed by itself (navbar Back button, edge swipe) that MAUI still has to pop
+        private int _nativePopsPending;
+
+        /// <summary>
+        /// UIKit popped on its own (Back button, edge swipe): MAUI was not involved, so pop its stack too.
+        /// Our own operations run inside the queue and are skipped here.
+        /// </summary>
+        internal void OnNativeViewControllerShown(UINavigationController navigationController)
+        {
+            if (_isProcessingQueue || VirtualView == null)
+                return;
+
+            var removed = _viewControllerStack.Count - navigationController.ViewControllers.Length - _nativePopsPending;
+            for (var i = 0; i < removed; i++)
+            {
+                _nativePopsPending++;
+                Debug.WriteLine($"{TAG} ⬅️ Native pop detected, syncing MAUI stack");
+                _ = VirtualView.PopAsync(false);
+            }
+        }
+
         private async void OnPopRequested(object? sender, NavigationRequestedEventArgs e)
         {
             Debug.WriteLine($"{TAG} 🟢 OnPopRequested - Animated: {e.Animated}");
 
             var tcs = new TaskCompletionSource<bool>();
             e.Task = tcs.Task;
+
+            if (_nativePopsPending > 0)
+            {
+                // UIKit already removed the page: only bring our stacks in line
+                _nativePopsPending--;
+                var oldAware = _pageStack.LastOrDefault() as INavigationAware;
+                var newAware = (_pageStack.Count > 1 ? _pageStack[_pageStack.Count - 2] : null) as INavigationAware;
+                PopCleanupStacks(oldAware, newAware);
+                tcs.TrySetResult(true);
+                return;
+            }
 
             await EnqueueNavigationAsync(async () =>
             {

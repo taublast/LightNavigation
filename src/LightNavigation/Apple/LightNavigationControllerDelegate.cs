@@ -8,6 +8,20 @@ namespace LightNavigation.Platform
 {
     public class LightNavigationControllerDelegate : UINavigationControllerDelegate
     {
+        private readonly WeakReference<LightNavigationViewHandler>? _handler;
+
+        public LightNavigationControllerDelegate(LightNavigationViewHandler? handler = null)
+        {
+            if (handler != null)
+                _handler = new WeakReference<LightNavigationViewHandler>(handler);
+        }
+
+        public override void DidShowViewController(UINavigationController navigationController, UIViewController viewController, bool animated)
+        {
+            if (_handler != null && _handler.TryGetTarget(out var handler))
+                handler.OnNativeViewControllerShown(navigationController);
+        }
+
         public override IUIViewControllerAnimatedTransitioning GetAnimationControllerForOperation(UINavigationController navigationController, UINavigationControllerOperation operation, UIViewController fromViewController, UIViewController toViewController)
         {
             Page page = null;
