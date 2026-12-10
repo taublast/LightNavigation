@@ -15,7 +15,7 @@ namespace LightNavigation
     /// Usage:
     /// Replace your NavigationPage with LightNavigationPage:
     /// <code>
-    /// MainPage = new LightNavigationPage(new YourRootPage());
+    /// return new Window(new LightNavigationPage(new YourRootPage())); // in App.CreateWindow
     /// </code>
     /// </summary>
     public class LightNavigationPage : NavigationPage

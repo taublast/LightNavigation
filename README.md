@@ -85,10 +85,13 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+    }
 
-        // Replace: MainPage = new NavigationPage(new MainPage());
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        // Replace: new Window(new NavigationPage(new MainPage()))
         // With:
-        MainPage = new LightNavigationPage(new MainPage());
+        return new Window(new LightNavigationPage(new MainPage()));
     }
 }
 ```
